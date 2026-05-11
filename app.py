@@ -52,7 +52,7 @@ cluster_names_and_descriptrions = get_cluster_names_and_descriptions()
 predicted_cluster_id = predict_model(model, data=person_df)['Cluster'].values[0]
 predicted_cluster_data = cluster_names_and_descriptrions[predicted_cluster_id]
 
-st.header(f"Najbliżej Ci do klastra: {predicted_cluster_data['name']}")
+st.header(f"Najbliżej Ci do klastra: \n{predicted_cluster_data['name']}")
 st.markdown(predicted_cluster_data['description'])
 same_cluster_df = all_df[all_df["Cluster"] == predicted_cluster_id]
 st.metric("Liczba Twoich znajomości w tym klastrze:", len(same_cluster_df))
@@ -64,7 +64,7 @@ fig.update_layout(
     xaxis_title="Wiek",
     yaxis_title="Liczba osób",
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width='stretch)
 
 fig = px.histogram(same_cluster_df.sort_values("edu_level"), x="edu_level")
 fig.update_layout(
@@ -72,7 +72,7 @@ fig.update_layout(
     xaxis_title="Wykształcenie",
     yaxis_title="Liczba osób",
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width='stretch)
 
 fig = px.histogram(same_cluster_df.sort_values("fav_animals"), x="fav_animals")
 fig.update_layout(
@@ -80,7 +80,7 @@ fig.update_layout(
     xaxis_title="Ulubione zwierzęta",
     yaxis_title="Liczba osób",
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width='stretch)
 
 fig = px.histogram(same_cluster_df.sort_values("fav_place"), x="fav_place")
 fig.update_layout(
@@ -88,7 +88,7 @@ fig.update_layout(
     xaxis_title="Ulubione miejsce",
     yaxis_title="Liczba osób",
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width='stretch)
 
 fig = px.histogram(same_cluster_df.sort_values("gender"), x="gender")
 fig.update_layout(
@@ -96,4 +96,4 @@ fig.update_layout(
     xaxis_title="Płeć",
     yaxis_title="Liczba osób",
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width='stretch)
