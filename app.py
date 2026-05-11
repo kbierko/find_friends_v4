@@ -64,7 +64,7 @@ fig.update_layout(
     xaxis_title="Wiek",
     yaxis_title="Liczba osób",
 )
-st.plotly_chart(fig, width='stretch)
+st.plotly_chart(fig, width='stretch')
 
 fig = px.histogram(same_cluster_df.sort_values("edu_level"), x="edu_level")
 fig.update_layout(
@@ -72,7 +72,7 @@ fig.update_layout(
     xaxis_title="Wykształcenie",
     yaxis_title="Liczba osób",
 )
-st.plotly_chart(fig, width='stretch)
+st.plotly_chart(fig, width='stretch')
 
 fig = px.histogram(same_cluster_df.sort_values("fav_animals"), x="fav_animals")
 fig.update_layout(
